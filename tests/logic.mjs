@@ -25,3 +25,12 @@ vm.runInContext("settings.gender='girl'",context);
 if(!vm.runInContext("personalisedPoem(samplePoems.find(p=>p.id===2))",context).includes('Zayaan wore her favourite hat'))throw Error('Girl pronoun regression');
 
 if(vm.runInContext('SAFE_MARGIN_PX',context)!==26)throw Error('5mm margin at 128 dpi must round up to 26 pixels');
+
+// Exercise wrapping at the real call boundary and check Canvas is never asked to scale text.
+context.mockCtx={font:'',fillStyle:'',textAlign:'',textBaseline:'',calls:[],measureText:s=>({width:Array.from(s).length*10}),fillText(...a){this.calls.push(a)}};
+context.testParagraph='An extraordinarilylongunbrokenname for the book';
+vm.runInContext("settings.align='center'; writeLines(mockCtx,testParagraph,100,50,70,'26px serif',31)",context);
+if(context.mockCtx.calls.some(args=>args.length!==3))throw Error('Canvas scaled text to fit');
+if(context.mockCtx.calls.some(args=>context.mockCtx.measureText(args[0]).width>70))throw Error('Text width overflow');
+let overflow=false;try{vm.runInContext("writeLines(mockCtx,'overflow',100,999,100,'26px serif',31)",context)}catch(e){overflow=String(e).includes('5 mm')};
+if(!overflow)throw Error('Missing print margin overflow warning');
