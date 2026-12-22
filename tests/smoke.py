@@ -14,7 +14,7 @@ async def run():
   page=await browser.new_page(accept_downloads=True,viewport={'width':1360,'height':900})
   errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
   await page.goto(BASE,wait_until='networkidle')
-  await page.locator('#loadStatus:empty').wait_for(timeout=30000)
+  await page.locator('#loadStatus:empty').wait_for(state='attached', timeout=30000)
   assert await page.locator('.thumb').count()==13
   assert await page.locator('#bookCanvas').evaluate('(c)=>c.width')==1536
   await page.locator('#childName').fill('Alexandria')
