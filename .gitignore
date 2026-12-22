@@ -1,8 +1,8 @@
-*.pdf
-*.png
-*.jpg
-*.jpeg
-node_modules/
-test-results/
+/tests/out.pdf
+/tests/out.zip
+/tests/check.pdf
+/tests/check.zip
+/tests/contact.jpg
 __pycache__/
+node_modules/
 .DS_Store

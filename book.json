@@ -1,0 +1,227 @@
+{
+  "version": 1,
+  "name": "Once Upon a Rhyme",
+  "canvas": {
+    "width": 1536,
+    "height": 1024,
+    "pageWidth": 768,
+    "pageHeight": 1024,
+    "fontPt": 15,
+    "dpi": 128
+  },
+  "rhymes": [
+    {
+      "id": 1,
+      "title": "One, Two, Buckle My Shoe",
+      "text": "One, two, buckle my shoe,\nThree, four, knock at the door.\nFive, six, pick up sticks,\nSeven, eight, lay them straight.\nNine, ten, it’s Imara’s big fat hen!"
+    },
+    {
+      "id": 2,
+      "title": "Higgledy Piggledy, My Black Hen",
+      "text": "Higgledy piggledy, my black hen,\nShe lays eggs for gentlemen.\nSometimes nine and sometimes ten,\nHiggledy piggledy, my black hen.\n\nImara wore her favourite hat,\nAnd PLOP! On top the black hen sat!\n“Shoo!” cried Imara. “Shoo, shoo, shoo!”\n“A shoe?” clucked the hen. “Well, that’ll do!”\nAnd she laid an egg in Imara’s shoe!"
+    },
+    {
+      "id": 3,
+      "title": "Johnny Johnny, Yes Papa",
+      "text": "“Johnny, Johnny?” “Yes, Papa?”\n“Eating sugar?” “No, Papa!”\n“Telling lies?” “No, Papa!”\n“Open your mouth!” “Ha! Ha! Ha!”\n\nImara giggled, “What do I see?\nSugar on your lips, as plain as can be!”\nJohnny blushed and shook his head,\n“I ate a little bit,” he said.\n“Next time, save a little for me!”"
+    },
+    {
+      "id": 4,
+      "title": "Rain, Rain, Go Away",
+      "text": "Rain, rain, go away,\nCome again another day.\nLittle Johnny wants to play,\nRain, rain, go away.\n\nImara said, “Why wait for the sun?\nPlaying in puddles is so much fun!”\nSplash went Johnny, splash went she,\nAs happy as two little ducks could be!"
+    },
+    {
+      "id": 5,
+      "title": "Itsy Bitsy Spider",
+      "text": "The itsy bitsy spider climbed up the water spout,\nDown came the rain and washed the spider out.\nOut came the sun and dried up all the rain,\nAnd the itsy bitsy spider climbed up the spout again.\n\nImara cheered, “You’re nearly there!\nJust a little higher, take good care!”\nThe spider climbed right to the top,\nAnd did a tiny happy hop,\nThen waved eight little legs in the air!"
+    },
+    {
+      "id": 6,
+      "title": "Row, Row, Row Your Boat",
+      "text": "Row, row, row your boat,\nGently down the stream.\nIf you see a crocodile,\nDon’t forget to scream!\n\nImara screamed, “A crocodile!”\nBut all he did was wink and smile.\n“I’m only here to say hello,\nAnd watch your little boat go by!”\nSo Imara waved and shouted, “Goodbye!”"
+    },
+    {
+      "id": 7,
+      "title": "Jack and Jill",
+      "text": "Jack and Jill went up the hill,\nTo fetch a pail of water.\nJack fell down and broke his crown,\nAnd Jill came tumbling after.\n\nImara ran up the hill,\n“Are you all right, dear Jack and Jill?”\nShe helped them stand and took their hands,\nThen led them past the flower stands,\nBack to the well, their pail to fill."
+    },
+    {
+      "id": 8,
+      "title": "Ding, Dong, Bell",
+      "text": "Ding, dong, bell,\nPussy’s in the well.\nWho put her in?\nLittle Johnny Green.\nWho pulled her out?\nLittle Tommy Stout.\nWhat a naughty boy was that,\nTo try to drown poor pussy cat,\nWho never did him any harm,\nBut killed the mice in his father’s barn.\n\nImara wrapped her snug and tight,\n“There, there, Kitty, you’re all right.”\nKitty curled up on her knee,\nAs warm and happy as could be."
+    },
+    {
+      "id": 9,
+      "title": "Humpty Dumpty",
+      "text": "Humpty Dumpty sat on a wall,\nHumpty Dumpty had a great fall.\nAll the king’s horses and all the king’s men,\nCouldn’t put Humpty together again.\n\nImara said, “I know what to do!”\nAnd hurried back with a pot of glue.\nPiece by piece, with gentle care,\nShe fixed poor Humpty then and there.\n“Thank you!” he cried, “But best of all,\nLet’s sit on the grass instead of the wall!”"
+    },
+    {
+      "id": 10,
+      "title": "Sing a Song of Sixpence",
+      "text": "Sing a song of sixpence,\nA pocket full of rye.\nFour and twenty blackbirds,\nBaked in a pie.\n\nImara heard the pie go “Tweet!”\nThe king jumped up from his seat.\nOut flew the birds and began to sing,\nThe fox blew his horn for the queen and king,\nAnd Imara clapped along to the beat!"
+    },
+    {
+      "id": 11,
+      "title": "Pussy Cat, Pussy Cat",
+      "text": "Pussy cat, pussy cat, where have you been?\nI’ve been to London to visit the Queen.\nPussy cat, pussy cat, what did you there?\nI frightened a little mouse under her chair.\n\nImara knelt beside the chair,\n“Come out, little mouse, don’t be scared!\nThere’s cake for you and cheese for me,\nAnd Pussy Cat has promised to be\nThe kindest friend you’ve ever had.”"
+    },
+    {
+      "id": 12,
+      "title": "Hickory Dickory Dock",
+      "text": "Hickory dickory dock,\nThe mouse ran up the clock.\nThe clock struck one,\nThe mouse ran down,\nHickory dickory dock.\n\nImara asked, “Why hurry so?\nWhere, little mouse, must you go?”\n“I’m late for tea beneath the tree,\nWould you like to come with me?”\n“Yes, please!” she cried. “Off we go!”"
+    },
+    {
+      "id": 13,
+      "title": "I Had a Little Nut Tree",
+      "text": "I had a little nut tree,\nNothing would it bear,\nBut a silver nutmeg,\nAnd a golden pear.\nThe King of Spain’s daughter,\nCame to visit me,\nAnd all for the sake\nOf my little nut tree.\n\nImara picked the golden pear,\nAnd cut it into halves to share.\nThe princess took a little bite,\nThe tree began to glow with light,\nAnd golden pears grew everywhere!"
+    },
+    {
+      "id": 14,
+      "title": "Baa, Baa, Black Sheep",
+      "text": "Baa, baa, black sheep,\nHave you any wool?\nYes sir, yes sir,\nThree bags full.\nOne for the master,\nOne for the dame,\nAnd one for the little boy\nWho lives down the lane.\n\nImara asked, “But what about you?\nWon’t you need something cosy too?”\nShe knitted a scarf, soft and bright,\nAnd wrapped it round him snug and tight.\n“Baa, baa!” he smiled. “Oh, thank you!”"
+    },
+    {
+      "id": 15,
+      "title": "Little Boy Blue",
+      "text": "Little Boy Blue, come blow your horn,\nThe sheep’s in the meadow, the cow’s in the corn.\nWhere is the boy who looks after the sheep?\nHe’s under the haystack, fast asleep.\nWill you wake him? No, not I,\nFor if I do, he’s sure to cry.\n\nImara whispered, “Sleep away,\nI’ll look after them today.”\nShe led the cow out of the corn,\nAnd gathered the sheep without a horn,\nThen curled up beside him in the hay."
+    },
+    {
+      "id": 16,
+      "title": "Ring Around the Rosie",
+      "text": "Ring around the rosie,\nA pocket full of posies.\nAshes! Ashes!\nWe all fall down!\n\nUp jumped Imara, “One more round!\nThis time, don’t make a sound!”\nThe cow said “Moo!” The sheep said “Baa!”\nThe bear let out a loud “Ha-ha!”\nAnd down they tumbled to the ground!"
+    },
+    {
+      "id": 17,
+      "title": "Mary Had a Little Lamb",
+      "text": "Mary had a little lamb,\nIts fleece was white as snow.\nAnd everywhere that Mary went,\nThe lamb was sure to go.\n\nIt followed her to school one day,\nWhere Imara and Mary began with “A!”\n“Now, little lamb, repeat after me!”\nBut when they reached the letter B,\n“Baa!” said the lamb, as proud as could be."
+    },
+    {
+      "id": 18,
+      "title": "Rock-a-Bye Baby",
+      "text": "Rock-a-bye baby, on the treetop,\nWhen the wind blows, the cradle will rock.\nWhen the bough breaks, the cradle will fall,\nAnd down will come baby, cradle and all.\n\nHush now, Imara, don’t you fear,\nMama and Papa are always near.\nWe’ll catch you if you ever fall,\nAnd hold you close through it all,\nSo sleep, our little one, we’re right here."
+    },
+    {
+      "id": 19,
+      "title": "Twinkle, Twinkle, Little Star",
+      "text": "Twinkle, twinkle, little star,\nHow I wonder what you are!\nUp above the world so high,\nLike a diamond in the sky.\nTwinkle, twinkle, little star,\nHow I wonder what you are!\n\nImara blew a kiss goodnight,\nThe little star lit twice as bright.\n“Close your eyes and dream away,\nI’ll be here till break of day,\nKeeping watch with my golden light.”"
+    },
+    {
+      "id": 20,
+      "title": "Teddy Bear, Teddy Bear",
+      "text": "Teddy bear, teddy bear, turn around,\nTeddy bear, teddy bear, touch the ground.\nTeddy bear, teddy bear, reach up high,\nTeddy bear, teddy bear, touch the sky.\nTeddy bear, teddy bear, turn out the light,\nTeddy bear, teddy bear, say goodnight.\n\nImara whispered, “Wait for me!”\nAnd climbed into bed as cosy as can be.\nShe gave Teddy a kiss on his nose,\nPulled the blanket over their toes,\nAnd off they sailed on a dreamy sea."
+    }
+  ],
+  "spreads": [
+    {
+      "id": "cover",
+      "label": "Cover",
+      "image": "assets/spreads/cover.webp",
+      "rhymes": []
+    },
+    {
+      "id": "contents",
+      "label": "Dedication & contents",
+      "image": "assets/spreads/contents.webp",
+      "rhymes": []
+    },
+    {
+      "id": "shoe-hen",
+      "label": "Rhyme spread 1",
+      "image": "assets/spreads/shoe-hen.webp",
+      "rhymes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "johnny-rain",
+      "label": "Rhyme spread 2",
+      "image": "assets/spreads/johnny-rain.webp",
+      "rhymes": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "spider-boat",
+      "label": "Rhyme spread 3",
+      "image": "assets/spreads/spider-boat.webp",
+      "rhymes": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": "jack-bell",
+      "label": "Rhyme spread 4",
+      "image": "assets/spreads/jack-bell.webp",
+      "rhymes": [
+        7,
+        8
+      ]
+    },
+    {
+      "id": "humpty-sixpence",
+      "label": "Rhyme spread 5",
+      "image": "assets/spreads/humpty-sixpence.webp",
+      "rhymes": [
+        9,
+        10
+      ]
+    },
+    {
+      "id": "cat-clock",
+      "label": "Rhyme spread 6",
+      "image": "assets/spreads/cat-clock.webp",
+      "rhymes": [
+        11,
+        12
+      ]
+    },
+    {
+      "id": "nut-tree",
+      "label": "Rhyme spread 7",
+      "image": "assets/spreads/nut-tree.webp",
+      "rhymes": [
+        13,
+        null
+      ]
+    },
+    {
+      "id": "sheep-blue",
+      "label": "Rhyme spread 8",
+      "image": "assets/spreads/sheep-blue.webp",
+      "rhymes": [
+        14,
+        15
+      ]
+    },
+    {
+      "id": "rosie-mary",
+      "label": "Rhyme spread 9",
+      "image": "assets/spreads/rosie-mary.webp",
+      "rhymes": [
+        16,
+        17
+      ]
+    },
+    {
+      "id": "rockabye-twinkle",
+      "label": "Rhyme spread 10",
+      "image": "assets/spreads/rockabye-twinkle.webp",
+      "rhymes": [
+        18,
+        19
+      ]
+    },
+    {
+      "id": "teddy",
+      "label": "Rhyme spread 11",
+      "image": "assets/spreads/teddy.webp",
+      "rhymes": [
+        null,
+        20
+      ]
+    }
+  ]
+}
