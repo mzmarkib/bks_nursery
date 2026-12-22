@@ -42,19 +42,43 @@ const BOXES={
 'rockabye-twinkle':[{x:400,y:290,w:560},{x:1135,y:265,w:565}],
 'teddy':[null,{x:1130,y:175,w:540}]
 };
-function writeLines(ctx,paragraph,x,y,maxWidth,font,lineHeight){ctx.font=font;ctx.fillStyle='#151515';ctx.textAlign=settings.align;ctx.textBaseline='top';const anchor=settings.align==='left'?x-maxWidth/2:x;let line='';const flush=()=>{if(line){ctx.fillText(line,anchor,y,maxWidth);y+=lineHeight;line=''}};for(const word of paragraph.split(/\s+/)){if(!word)continue;const candidate=line?line+' '+word:word;if(line&&ctx.measureText(candidate).width>maxWidth){flush();line=word}else line=candidate}flush();return y}
+// Split words at character boundaries when needed; never use Canvas maxWidth,
+// which horizontally compresses text and invalidates the required 15 pt sizing.
+function wrapText(ctx, paragraph, maxWidth){
+ const result=[]; let line='';
+ for(const word of paragraph.split(/\s+/).filter(Boolean)){
+  const parts=[]; let part='';
+  for(const ch of Array.from(word)){
+   if(part && ctx.measureText(part+ch).width>maxWidth){parts.push(part);part=ch}else part+=ch;
+  }
+  if(part)parts.push(part);
+  for(let i=0;i<parts.length;i++){
+   const candidate=line?line+' '+parts[i]:parts[i];
+   if(line && (ctx.measureText(candidate).width>maxWidth || i>0)){result.push(line);line=parts[i]}else line=candidate;
+  }
+ }
+ if(line)result.push(line); return result;
+}
+function writeLines(ctx,paragraph,x,y,maxWidth,font,lineHeight){
+ ctx.font=font;ctx.fillStyle='#151515';ctx.textAlign=settings.align;ctx.textBaseline='top';
+ const anchor=settings.align==='left'?x-maxWidth/2:x;
+ for(const line of wrapText(ctx,paragraph,maxWidth)){
+  if(y<SAFE_MARGIN_PX || y+fontPx>1024-SAFE_MARGIN_PX)throw Error('Text exceeds the 5 mm page margin. Reduce the text or adjust its position.');
+  ctx.fillText(line,anchor,y);y+=lineHeight;
+ }
+ return y;
+}
 function rhymeText(ctx,id,side,slug){const poem=book.rhymes.find(p=>p.id===id);const box=BOXES[slug]?.[side];if(!poem||!box)return;const w=Math.min(box.w,680),x=Math.max(side*768+30+w/2,Math.min(box.x,(side+1)*768-30-w/2));let y=Math.max(SAFE_MARGIN_PX,box.y+settings.offsetY);const start=y;if(settings.showTitle){y=writeLines(ctx,poem.title,x,y,w,`bold ${fontPx}px Georgia, 'Times New Roman', serif`,33)+10}if(settings.showText)for(const p of personalisedPoem(poem).split('\n')){y=p.trim()?writeLines(ctx,p,x,y,w,`${fontPx}px Georgia, 'Times New Roman', serif`,31):y+11}if(settings.debug){ctx.strokeStyle='#bd5050';ctx.lineWidth=2;ctx.strokeRect(x-w/2,start,w,y-start)}}
 function dedication(ctx){ctx.textAlign='center';const lines=replaceName(settings.dedication).split('\n');let y=274;for(const line of lines)y=line.trim()?writeLines(ctx,line,376,y,550,`${fontPx}px Georgia,serif`,38):y+22}
 function cover(ctx){
  const name=settings.name.trim()||'Imara';
  const title=settings.title.trim()||'Once Upon a Rhyme';
- ctx.save();ctx.textAlign='center';ctx.textBaseline='top';ctx.fillStyle='#075e5c';
- ctx.font=`bold ${fontPx}px Georgia, serif`;
- ctx.fillText(`${name}’s`,1152,72);
- ctx.fillStyle='#d34d27';ctx.fillText(title,1152,112);
+ ctx.save();ctx.textAlign='center';ctx.textBaseline='top';
+ const front=(text,y,color)=>{ctx.fillStyle=color;ctx.font=`bold ${fontPx}px Georgia, serif`;for(const line of wrapText(ctx,text,650)){ctx.fillText(line,1152,y);y+=36}return y};
+ let titleY=front(`${name}’s`,72,'#075e5c');front(title,titleY+4,'#d34d27');
  ctx.fillStyle='#075e5c';ctx.font=`${fontPx}px Georgia, serif`;
  const lines=['Who’s dancing with the woolly sheep?','Who’s counting stars instead of sleep?','Turn the page and you will see,',`It’s ${name}! Come and read with me!`];
- for(let i=0;i<lines.length;i++)ctx.fillText(lines[i],384,244+i*46);
+ let y=244;for(const text of lines){for(const line of wrapText(ctx,text,650)){ctx.fillText(line,384,y);y+=38}y+=8}
  ctx.restore();
 }
 function constellation(ctx){const text=settings.starName.trim().toUpperCase();if(!text||text==='IMARA')return; // original art has fixed star lettering
