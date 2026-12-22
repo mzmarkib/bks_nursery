@@ -1,0 +1,8 @@
+*.pdf
+*.png
+*.jpg
+*.jpeg
+node_modules/
+test-results/
+__pycache__/
+.DS_Store
