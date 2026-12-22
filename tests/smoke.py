@@ -29,6 +29,7 @@ async def run():
   await page.select_option('#layoutMode','single')
   await page.wait_for_function("document.getElementById('bookCanvas').width === 768")
   assert 'Page 3 of 26' in await page.locator('#pageIndicator').inner_text()
+  assert '3:4' in await page.locator('#previewDimensions').inner_text()
   await page.locator('#nextPage').click()
   assert 'Page 4 of 26' in await page.locator('#pageIndicator').inner_text()
   await page.locator('#nextPage').click()
@@ -48,7 +49,14 @@ async def run():
   with zipfile.ZipFile(path) as z:
    assert len(z.namelist())==26 and z.testzip() is None
    assert all(Image.open(BytesIO(z.read(n))).size==(768,1024) for n in z.namelist())
+  for fmt,count,size in [('jpg',26,(768,1024)),('spread',13,(1536,1024))]:
+   async with page.expect_download(timeout=120000) as dl:
+    await page.locator(f'[data-export="{fmt}"]').click()
+   path=Path(f'tests/check-{fmt}.zip');await (await dl.value).save_as(path)
+   with zipfile.ZipFile(path) as z:
+    assert len(z.namelist())==count and z.testzip() is None
+    assert all(Image.open(BytesIO(z.read(n))).size==size for n in z.namelist())
   assert not errors,errors
   await browser.close()
-  print('PASS: browser preview, persistent settings, avatar controls, 26-page PDF and PNG ZIP')
+  print('PASS: browser preview, persistent settings, avatar controls, PDF, PNG, JPEG and spread ZIPs')
 if __name__=='__main__':asyncio.run(run())
