@@ -23,3 +23,5 @@ for(const [id, expected] of [[2,'Zayaan wore his favourite hat'],[4,'splash went
 }
 vm.runInContext("settings.gender='girl'",context);
 if(!vm.runInContext("personalisedPoem(samplePoems.find(p=>p.id===2))",context).includes('Zayaan wore her favourite hat'))throw Error('Girl pronoun regression');
+
+if(vm.runInContext('SAFE_MARGIN_PX',context)!==26)throw Error('5mm margin at 128 dpi must round up to 26 pixels');
