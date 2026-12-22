@@ -14,3 +14,12 @@ const fixture=new Uint8Array(fs.readFileSync('tests/test.jpg'));context.fixture=
 const pb=await vm.runInContext('pdf([fixture,fixture])',context);fs.writeFileSync('tests/out.pdf',new Uint8Array(await pb.arrayBuffer()));
 context.files=[{name:'a.jpg',data:fixture},{name:'b.jpg',data:fixture}];const zb=vm.runInContext('zip(files)',context);fs.writeFileSync('tests/out.zip',new Uint8Array(await zb.arrayBuffer()));
 console.log('PASS: manifest, immutable assets, 15pt, names, PDF writer, ZIP writer');
+
+context.samplePoems=book.rhymes;
+vm.runInContext("settings.gender='boy'; settings.name='Zayaan'",context);
+for(const [id, expected] of [[2,'Zayaan wore his favourite hat'],[4,'splash went he'],[7,'He helped them stand'],[8,'wrapped her snug and tight'],[8,'Kitty curled up on his knee'],[9,'He fixed poor Humpty'],[12,'he cried'],[14,'He knitted'],[15,'He led'],[20,'He gave Teddy']]){
+ context.testId=id; const result=vm.runInContext('personalisedPoem(samplePoems.find(p=>p.id===testId))',context);
+ if(!result.includes(expected))throw Error(`Wrong gender text for rhyme ${id}: ${expected}`);
+}
+vm.runInContext("settings.gender='girl'",context);
+if(!vm.runInContext("personalisedPoem(samplePoems.find(p=>p.id===2))",context).includes('Zayaan wore her favourite hat'))throw Error('Girl pronoun regression');
