@@ -1,17 +1,18 @@
-# Approved art-layer contract — nursery book personalisation
+# Art assets and character variants — required production work
 
-The supplied book is made from flattened 1536 × 1024 watercolour spreads. A skin/hair/gender picker alone cannot safely recolour or replace figures in those images.
+Currently supplied spread artwork is **flattened**, with character colour and hair baked into the same pixels as the surroundings. Changing these pixels with generic filters would damage approved washes, delicate linework and nearby objects.
 
-## Required production assets
+## Required assets per spread
 
-For each spread provide a clean approved background plate without the replaceable child, plus independently compositable transparent layers for every illustrated pose. Each layer must have the same watercolour outline weight, lighting, palette, age, proportions, clothing and z-order as the approved original. Record its full-resolution x/y coordinates, source reference, file hash and visual approval.
+- `background.webp` — the original approved scene but with the personalisable child and baked names removed and the watercolour background organically reconstructed.
+- `characters/<role>/<pose>/<gender>/<hair>/<skin>.png` — transparent full-size RGBA layers or sprites with explicit width, height, x/y registration and z-order.
+- A machine-readable record listing required pose ID, variant category, design approval, file hash, registration coordinates and foreground occlusion masks.
+- `cover-clean.webp` and `camp-sky-clean.webp` — no previously rendered Imara title or fixed constellation, so new names can appear naturally without erasing stars or destroying gradients.
 
-Create a clean **unlettered** cover title area and a clean constellation sky plate. Render names onto these plates; do not cover baked-in name artwork using an opaque rectangle.
+Offer 2 gender presentations, 4 hair textures and 6 skin tones where production art exists. Each character must match the approved book's face, age, outfit, palette and posture. Missing combinations must remain unavailable or explicitly marked pending rather than substituted silently.
 
-Include **2 genders × 4 hair types × 6 skin tones** for each necessary pose (or document exactly which combinations are available). Missing variants must never silently display an incorrect child's appearance.
+## Requirements for replacement art
 
-## Release verification
+No automatic palette shifts, no alternate art style, no widening of eyes, no shrunken characters, no crop changes, no loss of rhyme-safe white space, no invented props, no change to exact composition. Visually compare new assets against the original book at full size and as 6×8 inch pages.
 
-Check all pages at 768 × 1024 / 6 × 8 in, every rhyme at **15 pt black serif**, bold 15 pt rhyme headings, no overlap or clipping, correct 3:2 spread geometry, matched colours and linework, and correct crop at the gutter. Preserve the approved imagery until visual sign-off for each replacement asset.
-
-**Current status:** the project implements the character-picker preview only. Scene-level re-rendering is blocked on approved transparent art layers. This is a deliberate fidelity limitation.
+The present application shows an **approximation of character selection only**. It does not apply those variants inside flattened illustrated scenes. This is a known limitation requiring illustrator-produced layers, not a missing checkbox.

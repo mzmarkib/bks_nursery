@@ -1,0 +1,37 @@
+name: Verify book studio
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify immutable artwork and JavaScript
+        run: |
+          sha256sum -c artwork.sha256
+          node --check app.js
+          node tests/logic.mjs
+      - name: Build and run the exact Compose service
+        run: |
+          docker compose config --quiet
+          docker compose build
+          docker compose run -d --name nursery-smoke -p 127.0.0.1:8080:80 nursery-book-studio
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:8080/health; then exit 0; fi
+            sleep 1
+          done
+          exit 1
+      - name: Install browser test dependencies
+        run: |
+          python -m pip install playwright pillow pymupdf
+          python -m playwright install --with-deps chromium
+      - name: Run browser integration tests
+        run: python tests/smoke.py
+      - name: Clean test container
+        if: always()
+        run: docker rm -f nursery-smoke || true

@@ -1,28 +1,54 @@
 # Once Upon a Rhyme — Nursery Book Studio
 
-This repository is the deployment entry point for the **Imara's Once Upon a Rhyme** personalisation studio.
+A dependency-free, embeddable HTML personalisation and print export frontend, intended for Coolify/Nginx hosting. **Artwork is never altered in-place.** Book scenes and names are combined in a separate canvas compositor.
 
-## Status
-The full tested-source package (HTML/CSS/JavaScript, 13 lossless-watercolour spreads, 20 rhymes, Docker configuration and SOPs) is delivered as **nursery-studio-bundle.zip** in the ChatGPT project handoff. GitHub's connected repository writer cannot ingest sandbox binary ZIP/image files directly, so **the archive must be added to this repository by the owner** before Coolify can build. Do not claim the deployment is live until then.
+## Current implementation
 
-### One-time installation
-1. Download `nursery-studio-bundle.zip` from the conversation handoff.
-2. Upload the **unchanged ZIP** to the root of this repository on `main` using GitHub's **Add file → Upload files**. Do not upload secrets or any access tokens.
-3. Coolify → New Resource → Public/Private Git Repository → `mzmarkib/bks_nursery`.
-4. Build Pack: Dockerfile; Dockerfile path `./Dockerfile`; internal port **80**; health check `/health`.
-5. Set the domain/HTTPS, build, preview every spread, verify 26-page PDF and PNG bundle before publication.
+- All 26 individual book pages (13 spreads: cover, dedication/contents, 11 illustrated story spreads).
+- 20 editable-name nursery rhymes from `book.json`, 15 pt black Georgia serif title/body; titles bold.
+- Custom name, dedication, cover title, constellation-name controls; local save; responsive live spread/page reader.
+- Six skin tones, boy/girl choice, curly/wavy/straight/coily hair in character selection preview.
+- One PDF of all pages at **6 × 8 inches**, or separate page PNG/JPEG ZIPs, or 13 spread PNG ZIPs.
+- Preview canvas 1536 × 1024; individual exported pages 768 × 1024; PDF 432 × 576 points each.
+- No external CDN dependencies or server-side personal data storage. Embedded with an iframe.
 
-The Dockerfile extracts the archive at build time. The package also includes the unbundled editable code, `book.json` data and `docs/SOP.md`. For normal future edits, unpack the ZIP into the repository root, commit individual editable files, and switch to the package's Dockerfile (remove the archive-extract deployment Dockerfile). This makes source files directly editable in GitHub.
+### Important limitation: pose-specific artwork
 
-## Features and limitations
-- 13 spreads = **26 individual pages**, including covers and dedication/contents.
-- Custom child name, dedication, cover title and editable constellation name.
-- Character picker: 2 genders, 4 hair textures, 6 skin tones. **Scene replacements still require approved pose-specific transparent art**: the original spread art is flattened and the picker currently previews the avatar only.
-- 15 pt black serif rhymes, 15 pt bold serif rhyme titles. PDF 6×8 in pages; image exports 768×1024 px; 1536×1024 px spread exports.
-- Browser-local personalisation, no API key or database.
-- Embed at `https://your-domain/?embed=1`.
+The supplied book art is **flattened**. Gender, hair and skin selections are accurately represented in the selection preview only. Existing illustrated child poses **do not change in exported pages yet**: replacing them without redrawing would damage the hand-painted watercolours. This is a required art-production phase, not an export bug. See `docs/ART_ASSETS.md` for the replacement-asset workflow. The original name constellation and cover title are also baked into the source art; fallback overlay is provided for non-default names and may require commissioned clean background plates for production-grade quality.
 
-## QA and safety
-Core PDF/ZIP structure, manifest and page size tests were run. Full browser UI automation was blocked by this execution environment, and manual print-art approval remains mandatory. **Do not launch commercially until all text collisions are reviewed and all character variants are supplied.**
+## Run locally
 
-See [SOP](docs/SOP.md) and [Coolify deployment](docs/DEPLOY.md).
+```bash
+python3 -m http.server 8080
+# Open http://localhost:8080
+```
+
+Or Docker:
+
+```bash
+docker compose build
+docker compose run --rm -p 8080:80 nursery-book-studio
+# Open http://localhost:8080/health
+```
+
+## Deploy with Coolify
+
+1. Use the source repository `mzmarkib/bks_nursery`, including all committed binary artwork in `assets/spreads/`. No ZIP file is required.
+2. In Coolify, select the Git repository and `main` branch with the **Docker Compose** build pack and `/compose.yaml`.
+3. Select the `nursery-book-studio` service, internal port **80**. The Dockerfile verifies artwork SHA-256 hashes at build time.
+4. Set domain and enable HTTPS. Health path `/health` should report 200 OK.
+5. Build, open app, validate all 13 spreads and export a 26-page PDF before making site public.
+
+The Compose service exposes port 80 internally for Coolify's proxy. For local Docker testing, publish a port explicitly (e.g. `docker compose run --rm -p 8080:80 nursery-book-studio`). No archive or unzip step is needed.
+
+## Embed
+
+```html
+<iframe src="https://YOUR-COOLIFY-DOMAIN/?embed=1" title="Personalise your book" loading="lazy" style="width:100%;height:850px;border:0" allow="downloads"></iframe>
+```
+
+UI settings are local to the visitor's browser; this is a public unsigned, client-side studio. Protect the domain if it is intended only for customers who have paid.
+
+## Quality gate
+
+Run the browser tests (`tests/smoke.py`), review all 26 pages for overlap and approve print proofs. See `docs/SOP.md`.
