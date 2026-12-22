@@ -28,6 +28,13 @@ async def run():
   await page.locator('[data-tab="page"]').click()
   await page.select_option('#layoutMode','single')
   await page.wait_for_function("document.getElementById('bookCanvas').width === 768")
+  assert 'Page 3 of 26' in await page.locator('#pageIndicator').inner_text()
+  await page.locator('#nextPage').click()
+  assert 'Page 4 of 26' in await page.locator('#pageIndicator').inner_text()
+  await page.locator('#nextPage').click()
+  assert 'Page 5 of 26' in await page.locator('#pageIndicator').inner_text()
+  await page.locator('#prev').click()
+  assert 'Page 4 of 26' in await page.locator('#pageIndicator').inner_text()
   await page.reload(wait_until='networkidle')
   assert await page.locator('#childName').input_value()=='Alexandria'
   await page.locator('#exportTop').click()
